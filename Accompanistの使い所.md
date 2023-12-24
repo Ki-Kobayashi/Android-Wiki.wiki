@@ -24,17 +24,18 @@ Jetpack Composeを使用する際に[Accompanist](https://github.com/google/acco
 
 
 ## 🟩Accompanistとは
-Jetpack Composは従来の手法と比べると、必要とする機能が足りてないので、それを補うことを目的としたライブラリーグループ。ComposeAPIのラボのようなもの。
-公式のツールキットに導入されることが目的。導入後は非推奨になり、Accompanistから削除される。
+Jetpack Composは従来の手法と比べると、必要とする機能が足りてないので、それを補うことを目的としたライブラリーグループ。  
+ComposeAPIのラボのようなもの。
+公式のツールキットに導入されることが目的。導入後は非推奨になり、Accompanistから削除される。 
 
 ## 🟩使用時の注意事項
-Composeのバージョンと一致するAccompanistバージョンを使用すること
+Composeのバージョンと一致するAccompanistバージョンを使用すること  
 
 
 ## 🟩各ライブラリ
 ### 🟨System UI Controller
-用途: SystemUIバーの色を更新したい
-使い方: https://google.github.io/accompanist/systemuicontroller/
+* 用途: SystemUIバーの色を更新したい  
+* 使い方: https://google.github.io/accompanist/systemuicontroller/
 
 ### 🟨SystemUiControllerを使用
 ```kotlin
@@ -49,8 +50,8 @@ SideEffect {
 }
 ```
 ### 🟨AppCompat Theme
-用途: 既存のアプリ、フラグメントをJetpackComposeに移行する際、既存のActivityのXMLテーマの色やタイポグラフィを、MaterialThemeに反映したい
-使い方: https://google.github.io/accompanist/appcompat-theme/
+* 用途: 既存のアプリ、フラグメントをJetpackComposeに移行する際、既存のActivityのXMLテーマの色やタイポグラフィを、MaterialThemeに反映したい  
+* 使い方: https://google.github.io/accompanist/appcompat-theme/
 
 ### MaterialThemeの代わりにAppCompatThemeを使用
 カスタマイズしたい場合はcreateAppCompatTheme を用いてcolorsとtypographyの設定を取得
@@ -65,10 +66,11 @@ MaterialTheme(
 }
 ```
 ### 🟨Pager layouts
-用途: ページングUI(ViewPager)を実現したい
-使い方: https://google.github.io/accompanist/pager/
+* 用途: ページングUI(ViewPager)を実現したい  
+* 使い方: https://google.github.io/accompanist/pager/
 
-水平方向はHorizontalPager, 垂直方向はVerticalPagerを使用。特定のページに飛びたい場合はpagerStateを使用
+水平方向はHorizontalPager, 垂直方向はVerticalPagerを使用。特定のページに飛びたい場合はpagerStateを使用  
+
 ```kotlin
 val pagerState = rememberPagerState()
 HorizontalPager(count = 10, state = pagerState) { page ->
@@ -79,7 +81,8 @@ scope.launch {
     pagerState.scrollToPage(6)
 }
 ```
-コンテンツへのパディングもつけれる
+  
+コンテンツへのパディングもつけれる  
 ```kotlin
 //  左右をちょい見せしたい場合
 HorizontalPager(
@@ -90,8 +93,8 @@ HorizontalPager(
 }
 ```
 
-calculateCurrentOffsetForPage()でスクロール時のページの現在の位置を取得可能
-ページ変更時の処理
+calculateCurrentOffsetForPage()でスクロール時のページの現在の位置を取得可能  
+ページ変更時の処理  
 ```kotlin
 val pagerState = rememberPagerState()
 LaunchedEffect(pagerState) {
@@ -138,8 +141,9 @@ HorizontalPager(
 ```
 
 ### 🟨Swipe Refresh
-用途: リスト表示時等のPullToRefreshを実現したい
-使い方: https://google.github.io/accompanist/swiperefresh/
+* 用途: リスト表示時等のPullToRefreshを実現したい
+* 使い方: https://google.github.io/accompanist/swiperefresh/ 
+
 ```kotlin
 val viewModel: MyViewModel = viewModel()
 val isRefreshing by viewModel.isRefreshing.collectAsState()
@@ -155,55 +159,59 @@ SwipeRefresh(
 }
 ```
 ### 🟨Placeholder
-用途: コンテンツの読み込み中の表示をいい感じにしたい
-使い方: https://google.github.io/accompanist/placeholder/
+* 用途: コンテンツの読み込み中の表示をいい感じにしたい
+* 使い方: https://google.github.io/accompanist/placeholder/
 
-種類が2つある
+種類が2つある  
 * Placeholder Foundation
-    -> アプリが表示する色を指定する必要がある
+    -> アプリが表示する色を指定する必要がある  
 * Placeholder Material
-    -> マテリアルカラーパレットを使用して適切な色を表示する
+    -> マテリアルカラーパレットを使用して適切な色を表示する  
 
-表示 エフェクトは以下
+表示 エフェクトは以下  
 * Basic
 * Fade
 * Shimmer
 
 
 ### 🟨Drawable Painter
-用途: 既存のdrawableをJetpack Composeで使用したい
-使い方: https://google.github.io/accompanist/drawablepainter/
-ほとんどのDrawableとAnimatedVectorDrawableなどのアニメーションするDrawableをサポート
+* 用途: 既存のdrawableをJetpack Composeで使用したい  
+* 使い方: https://google.github.io/accompanist/drawablepainter/  
+ほとんどのDrawableとAnimatedVectorDrawableなどのアニメーションするDrawableをサポート  
+  
+### 🟨Flow layouts  
+* 用途: Viewを横(縦)並びにした際に、よしなに改行してほしい  
+* 使い方: https://google.github.io/accompanist/flowlayout/  
 
-### 🟨Flow layouts
-用途: Viewを横(縦)並びにした際に、よしなに改行してほしい
-使い方: https://google.github.io/accompanist/flowlayout/
-
-水平方向はFlowRow,垂直方向はFlowColumn
-[公式のサンプルはこちら](https://github.com/google/accompanist/tree/main/sample/src/main/java/com/google/accompanist/sample/flowlayout)
+水平方向はFlowRow,垂直方向はFlowColumn  
+[公式のサンプルはこちら](https://github.com/google/accompanist/tree/main/sample/src/main/java/com/google/accompanist/sample/flowlayout)  
 
 
 ### 🟨Permissions
-用途: カメラや位置情報などの権限周りを取得する
-使い方: https://google.github.io/accompanist/permissions/
+* 用途: カメラや位置情報などの権限周りを取得する   
+* 使い方: https://google.github.io/accompanist/permissions/  
 
-単一の権限の取得は`rememberPermissionState`を使用
-複数の権限の取得は`rememberMultiplePermissionsState`を使用 ([公式サンプル](https://github.com/google/accompanist/blob/main/sample/src/main/java/com/google/accompanist/sample/permissions/RequestMultiplePermissionsSample.kt))
+単一の権限の取得は`rememberPermissionState`を使用  
+複数の権限の取得は`rememberMultiplePermissionsState`を使用  
+ ([公式サンプル]  
+ (https://github.com/google/accompanist/blob/main/sample/src/main/java/com/google/accompanist/sample/permissions/RequestMultiplePermissionsSample.kt))
 
 
 ### 🟨Navigation Animation
-用途: 遷移時のアニメーションをカスタマイズしたい
-使い方: https://google.github.io/accompanist/navigation-animation/
-[公式サンプルはこちら](https://github.com/google/accompanist/blob/main/sample/src/main/java/com/google/accompanist/sample/navigation/animation/AnimatedNavHostSample.kt)
+* 用途: 遷移時のアニメーションをカスタマイズしたい  
+* 使い方: https://google.github.io/accompanist/navigation-animation/  
+[公式サンプルはこちら] 
+ (https://github.com/google/accompanist/blob/main/sample/src/main/java/com/google/accompanist/sample/navigation/animation/AnimatedNavHostSample.kt)
 
 ### 🟨Navigation Material
-用途: ボトムシートを表示したい
-使い方: https://google.github.io/accompanist/navigation-material/
-[公式サンプルはこちら](https://github.com/google/accompanist/blob/main/sample/src/main/java/com/google/accompanist/sample/navigation/material/BottomSheetNavSample.kt)
+* 用途: ボトムシートを表示したい  
+* 使い方: https://google.github.io/accompanist/navigation-material/  
+[公式サンプルはこちら] 
+ (https://github.com/google/accompanist/blob/main/sample/src/main/java/com/google/accompanist/sample/navigation/material/BottomSheetNavSample.kt)  
 
 ### 🟨WebView
-用途: Webページを表示したい
-使い方: https://google.github.io/accompanist/webview/
+* 用途: Webページを表示したい  
+* 使い方: https://google.github.io/accompanist/webview/  
 ```kotlin
 val state = rememberWebViewState("https://example.com")
 WebView(state)
