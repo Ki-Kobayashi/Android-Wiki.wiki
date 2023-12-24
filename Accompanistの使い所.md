@@ -10,8 +10,8 @@ Jetpack Composeを使用する際に[Accompanist](https://github.com/google/acco
 ## 🟩どのような時に使えるか
 まずはさくっと。実現したいことで以下に当てはまる場合はAccompanistの導入を検討してください。
 
-## 🟩SystemUIバーの色を更新したい
-既存のアプリ、フラグメントをJetpackComposeに移行する際、既存のActivityのXMLテーマの色やタイポグラフィを、MaterialThemeに反映したい
+* SystemUIバーの色を更新したい
+* 既存のアプリ、フラグメントをJetpackComposeに移行する際既存のActivityのXMLテーマの色やタイポグラフィを、MaterialThemeに反映したい
 * ページングUI(ViewPager)を実現したい
 * カメラや位置情報などの権限周りを取得する
 * コンテンツの読み込み中の表示をいい感じにしたい
