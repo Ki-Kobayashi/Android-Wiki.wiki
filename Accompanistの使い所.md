@@ -4,13 +4,13 @@ https://zenn.dev/nagaoooon/articles/6ea091a436ecb0
 ***
 
 
-## はじめに
+## 🟩はじめに
 Jetpack Composeを使用する際に[Accompanist](https://github.com/google/accompanist)というのを聞くが、一体何者でどのような時に使えばよいか不明だったため、調べたことを書きました。 参考程度に(v0.24.13-rc時点)
 
-## どのような時に使えるか
+## 🟩どのような時に使えるか
 まずはさくっと。実現したいことで以下に当てはまる場合はAccompanistの導入を検討してください。
 
-## SystemUIバーの色を更新したい
+## 🟩SystemUIバーの色を更新したい
 既存のアプリ、フラグメントをJetpackComposeに移行する際、既存のActivityのXMLテーマの色やタイポグラフィを、MaterialThemeに反映したい
 * ページングUI(ViewPager)を実現したい
 * カメラや位置情報などの権限周りを取得する
@@ -23,15 +23,15 @@ Jetpack Composeを使用する際に[Accompanist](https://github.com/google/acco
 * Webページを表示したい
 
 
-## Accompanistとは
+## 🟩Accompanistとは
 Jetpack Composは従来の手法と比べると、必要とする機能が足りてないので、それを補うことを目的としたライブラリーグループ。ComposeAPIのラボのようなもの。
 公式のツールキットに導入されることが目的。導入後は非推奨になり、Accompanistから削除される。
 
-## 使用時の注意事項
+## 🟩使用時の注意事項
 Composeのバージョンと一致するAccompanistバージョンを使用すること
 
 
-## 各ライブラリ
+## 🟩各ライブラリ
 ### 🟨System UI Controller
 用途: SystemUIバーの色を更新したい
 使い方: https://google.github.io/accompanist/systemuicontroller/
