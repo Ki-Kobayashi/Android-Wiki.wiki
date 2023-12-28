@@ -1,3 +1,12 @@
+## 🟩　ビルドログの文字化け
+*「メニュー＞Help＞Edit Custom VM Options..」を選択する。
+* 以下の🌟箇所を追加
+```
+# custom Android Studio VM options, see https://developer.android.com/studio/intro/studio-config.html
+-Dfile.encoding=UTF-8 🌟
+```
+* ASの再起動する
+
 ## 🟩自動インポートの設定
 https://codeforfun.jp/android-studio-how-to-enable-auto-import/
 ### 🟡Step１
