@@ -6,7 +6,9 @@
 -Dfile.encoding=UTF-8 🌟
 ```
 * ASの**再起動**する
-
+  
+  .
+  
 ## 🟩自動インポートの設定
 https://codeforfun.jp/android-studio-how-to-enable-auto-import/
 ### 🟡Step１
