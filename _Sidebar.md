@@ -6,6 +6,8 @@
         * [[Accompanistの使い所]]
    * [[AndroidManifest周り]]
    * [[ライブラリ周り]]
+      * [[Room]]
+         * [[【Room】エラー虎の巻]]
       * [[Hilt]]
       * [[Retrofit]]
    * [[通知周り]]
