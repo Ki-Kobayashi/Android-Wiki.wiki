@@ -3,7 +3,7 @@
 ```kotlin
 @Composable
 fun AffirmationCard(affirmation: Affirmation, modifier: Modifier = Modifier) {
-　　// ⚠️modifierを渡すのは、Cardのみ。中身に配置するComposableには、Modifier.xxxを渡す。
+　　// ⚠️modifierを渡すのは、基盤となるCardのみ。中身に配置するComposableには、Modifier.xxxを渡す。
     Card(modifier = modifier) {
 
     }
