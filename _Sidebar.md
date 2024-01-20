@@ -10,7 +10,7 @@
       * [[ライフサイクルと再コンポーズ]]
       * [[@Immutable と @Stable の使い分け]]
       * [[Modifier]]
-      * [[速習]]
+      * [[Composable と 状態 について]]
       * [[]]
       * [[]]
       * [[Accompanistの使い所]]
