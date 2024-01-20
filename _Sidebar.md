@@ -11,7 +11,7 @@
       * [[@Immutable と @Stable の使い分け]]
       * [[Modifier]]
       * [[Composable と 状態 について]]
-      * [[]]
+      * [[部品]]
       * [[]]
       * [[Accompanistの使い所]]
    * [[ライブラリ周り]]
