@@ -1,3 +1,5 @@
+https://medium.com/@KaushalVasava/stable-and-immutable-in-jetpack-compose-10e34295bc1c
+
 ## 🟩 @Immutable
 * 利用するクラスが、絶対不変である場合に利用(すべてのpropがval)
 * compose compiler が変更はないということを理解して recompose がスキップされる
