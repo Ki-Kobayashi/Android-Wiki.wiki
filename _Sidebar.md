@@ -1,6 +1,7 @@
  * [[Home]]
    * [[AS設定周り]]
       * [[AndroidManifest周り]]
+      * [[Resource系]]
    * [[エラー解決]]
       * [[バージョン関連エラー解決]]
    * [[MVVM]]
