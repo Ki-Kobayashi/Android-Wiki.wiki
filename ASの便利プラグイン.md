@@ -5,8 +5,8 @@
 JSONのテキストを適当なKotlin data classに変換する
   
 ### 🟡使い方
-🚨事前に、Moshiのcodegenを入れておく。  
-[Moshi](https://github.com/Ki-Kobayashi/Android-Wiki/wiki/Moshi)　　
+🚨事前に、[Moshiのcodegen](https://github.com/Ki-Kobayashi/Android-Wiki/wiki/Moshi)を入れておく。  
+
 　　
   
 0. 生成元となる json　をコピー
