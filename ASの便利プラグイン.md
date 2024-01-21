@@ -5,11 +5,14 @@
 JSONのテキストを適当なKotlin data classに変換する
   
 ### 🟡使い方
+🚨事前に、Moshiのcodegenを入れておく。  
+  
 0. 生成元となる json　をコピー
 1. data class を作成したいパッケージの上で、右クリック
 2. New > Kotlin data class File from Json　を選択
 3. Json をペーストし、class Name にクラス名を入力
-4. [Generate] をクリック（完了）
+4. [Advanced] をクリック → Annotation ＞　Moshi codegen にチェック
+5. [Generate] をクリック（完了）
   
   
 ## 🟩 
