@@ -15,7 +15,9 @@ https://github.com/square/moshi
 [ASの便利プラグイン](https://github.com/Ki-Kobayashi/Android-Wiki/wiki/AS%E3%81%AE%E4%BE%BF%E5%88%A9%E3%83%97%E3%83%A9%E3%82%B0%E3%82%A4%E3%83%B3)
   
   
-## 🟩 
+## 🟩
+```kotlin
+``` 
   
   
 ### 🟡
