@@ -21,9 +21,9 @@ https://developers.google.com/maps/documentation/android-sdk/secrets-gradle-plug
   
   
 ### 🟡 隠した方がいいデータの例
-API_KEY=xxxxxxxx
-BASE_URL=httpxxxxxxxx
-
+API_KEY=xxxxxxxx  
+BASE_URL=httpxxxxxxxx  
+  
 
 
 ```kotlin
