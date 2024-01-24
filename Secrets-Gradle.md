@@ -20,6 +20,12 @@ https://developers.google.com/maps/documentation/android-sdk/secrets-gradle-plug
 //         　 ・local.properties：Apiキーを記載（もしくは公式が記載するやり方）
   
   
+### 🟡 隠した方がいいデータの例
+API_KEY=xxxxxxxx
+BASE_URL=httpxxxxxxxx
+
+
+
 ```kotlin
 ```
   
