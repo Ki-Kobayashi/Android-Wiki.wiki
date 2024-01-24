@@ -21,7 +21,7 @@
       * [[@Immutable と @Stable の使い分け]]
       * [[Modifier]]
       * [[Composable と 状態 について]]
-      * [[]]
+      * [[LaunchedEffect]]
       * [[Accompanistの使い所]]
    * [[Kotlin]]
       * [[非同期を使用するケース]]
