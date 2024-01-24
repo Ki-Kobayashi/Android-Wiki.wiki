@@ -1,3 +1,6 @@
+🟨参考
+https://zenn.dev/kaleidot725/books/jetpack-compose-sideeffect-samples/viewer/1-jc-side-effects
+
 ## 🟩 LaunchedEffectとは
 LaunchedEffectは以下のように定義されており、  
   
