@@ -1,11 +1,5 @@
-## 🟩  
-  
-  
-### 🟡 
-  
-  
-```kotlin
-```
+## 🟩 公式ページ
+https://developer.android.com/studio/build?hl=ja#settings-file  
   
   
 ## 🟩  
