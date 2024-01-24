@@ -6,6 +6,9 @@ coroutineScope suspend 関数は CoroutineScope を作成し、指定された s
 RaceTracker アプリの場合、両方の参加者オブジェクトが run() 関数の実行を終了すると、返されます。  
   
 raceInProgress フラグを更新する前に playerOne と playerTwo の run() 関数の実行が完了するように、両方の起動ビルダーを coroutineScope ブロックでラップします。  
+  
+🟨　LaunchedEffect　：　監視している値が変化した時にコルーチンを作動させるやつ  
+  
 ```kotlin
 LaunchedEffect(playerOne, playerTwo) {
     coroutineScope {
