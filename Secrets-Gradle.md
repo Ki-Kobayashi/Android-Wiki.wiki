@@ -54,19 +54,21 @@ plugins {
 ```
   
   
-
-  
+.
 ## 🟩  呼び出し方
 
 ```kotlin
 val apiKey = BuildConfig.API_KEY
 ```
-
+  
+  
+.
 ```xml
 <meta-data android:value="${API_KEY}" />
 ```
   
   
+.
 ## 🟩  
   
   
