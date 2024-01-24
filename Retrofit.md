@@ -6,11 +6,8 @@
   
   
 ## 🟩 Retrofitの追加
-```kotlin
-val retrofit_version = "2.9.0"
-implementation("com.squareup.retrofit2:retrofit:$retrofit_version")
-implementation("com.squareup.retrofit2:converter-moshi:$retrofit_version")
-```
+
+🛑Retrofit を使用するには、Jsonコンバーターも必要になる（よく使用されるのは Moshi ）
 
 ### 🟡導入コードの確認
 https://square.github.io/retrofit/
@@ -19,4 +16,204 @@ https://square.github.io/retrofit/
 ### 🟡導入バージョンの確認
 ※下記の**ダウンロード項目の1行目末尾**に記載あり  
 https://github.com/square/retrofit?tab=readme-ov-file#download  
+
+```kotlin
+    val retrofit_version = "2.9.0"
+    implementation("com.squareup.retrofit2:retrofit:$retrofit_version")
+    implementation("com.squareup.retrofit2:converter-moshi:$retrofit_version")
+
+    val moshi_version = "1.14.0"
+    implementation("com.squareup.moshi:moshi:$moshi_version")
+    implementation("com.squareup.moshi:moshi-kotlin:$moshi_version")
+    ksp("com.squareup.moshi:moshi-kotlin-codegen:$moshi_version")
+```
+  
+  
+## 🟩 API_KEY　や BASE_URL を安全に管理する「secrets-gradle」も追加
+  
+[Secrets Gradle](https://github.com/Ki-Kobayashi/Android-Wiki/wiki/Secrets-Gradle)  
+  
+💡 app / build.gradleの上部
+```kotlin
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    // https://github.com/google/secrets-gradle-plugin/tree/main　
+    id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")　👈追加
+    id("com.google.devtools.ksp")
+}
+```
+  
+💎 proj / build.gradleの上部
+```kotlin
+buildscript {
+    dependencies {
+        classpath("com.google.android.libraries.mapsplatform.secrets-gradle-plugin:secrets-gradle-plugin:2.0.1") 👈追加
+    }
+}
+
+plugins {
+    id("com.android.application") version "8.2.0" apply false
+    id("org.jetbrains.kotlin.android") version "1.9.22" apply false
+    id("com.google.devtools.ksp") version "1.9.22-1.0.17" apply false
+}
+
+```
+  
+
+  
+  
+## 🟩 AndroidManifestから、インターネットを使用できるようにする
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" /> 👈追加
+```
+
+## 🟩 Moduleを追加する
+
+### 🟡【書き方１】
+💡 【書き方１】MoshiModule.kt
+```kotlin
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import retrofit2.converter.moshi.MoshiConverterFactory
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+class MoshiModule {
+    @Provides
+    @Singleton
+    fun provideMoshi(): MoshiConverterFactory {
+        val moshi = Moshi.Builder()
+            .add(KotlinJsonAdapterFactory())
+            .build()
+        return MoshiConverterFactory.create(moshi)
+    }
+}
+```
+
+💡 【書き方１】RetrofitModule.kt
+```kotlin
+
+
+```
+  
+### 🟡 【書き方2】
+📚 【書き方１】MoshiModule.kt
+```kotlin
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+/**
+ * Created by K.Kobayashi on 2022/05/19.
+ */
+@Module
+@InstallIn(SingletonComponent::class)
+class MoshiModule {
+
+        @Singleton
+        @Provides
+        fun provideMoshi(): Moshi {
+                return Moshi.Builder()
+                        .add(KotlinJsonAdapterFactory())
+                        .build()
+        }
+}
+```
+📚 【書き方１】RetrofitModule.kt
+```kotlin
+import com.example.weatherapp.BuildConfig
+import com.example.weatherapp.main.WeatherApiService
+import com.squareup.moshi.Moshi
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import retrofit2.Retrofit
+import retrofit2.converter.moshi.MoshiConverterFactory
+import javax.inject.Singleton
+
+
+/**
+ * Created by K.Kobayashi on 2022/05/19.
+ */
+@Module
+@InstallIn(SingletonComponent::class)
+object RetrofitModule {
+
+        @Singleton
+        @Provides
+        fun provideRetrofit(moshi: Moshi): Retrofit {
+                return Retrofit.Builder()
+                        .baseUrl(BuildConfig.BASE_URL)
+                        .addConverterFactory(MoshiConverterFactory.create(moshi))
+                        .build()
+        }
+
+        @Singleton
+        @Provides
+        fun provideWeatherApiService(retrofit: Retrofit): WeatherApiService =
+                retrofit.create(WeatherApiService::class.java)
+}
+```
+  
+  
+## 🟩 
+```kotlin
+```
+  
+### 🟡
+  
+  
+## 🟩 
+```kotlin
+```
+  
+### 🟡
+  
+  
+## 🟩 
+```kotlin
+```
+  
+### 🟡
+  
+  
+## 🟩 
+```kotlin
+```
+  
+### 🟡
+  
+  
+## 🟩 
+```kotlin
+```
+  
+### 🟡
+  
+  
+## 🟩 
+```kotlin
+```
+  
+### 🟡
+  
+  
+## 🟩 
+```kotlin
+```
+  
+### 🟡
   
