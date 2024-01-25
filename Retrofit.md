@@ -29,6 +29,7 @@ https://github.com/square/retrofit?tab=readme-ov-file#download
 ```
   
   
+.
 ## 🟩 API_KEY　や BASE_URL を安全に管理する「secrets-gradle」も追加
   
 [Secrets Gradle](https://github.com/Ki-Kobayashi/Android-Wiki/wiki/Secrets-Gradle)  
@@ -44,6 +45,7 @@ plugins {
 }
 ```
   
+.
 💎 proj / build.gradleの上部
 ```kotlin
 buildscript {
@@ -62,14 +64,16 @@ plugins {
   
 
   
-  
+.
 ## 🟩 AndroidManifestから、インターネットを使用できるようにする
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" /> 👈追加
 ```
-
+  
+  
+.
 ## 🟩 Moduleを追加する
 
 ### 🟡【書き方１】
@@ -100,12 +104,46 @@ class MoshiModule {
 
 💡 【書き方１】RetrofitModule.kt
 ```kotlin
+import com.example.udmnewsapiclient.BuildConfig
+import com.example.udmnewsapiclient.data.api.NewsApiService
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import retrofit2.Retrofit
+import retrofit2.converter.moshi.MoshiConverterFactory
+import javax.inject.Singleton
+
+
+/**
+ * Created by K.Kobayashi on 2022/05/19.
+ */
+@Module
+@InstallIn(SingletonComponent::class)
+object RetrofitModule {
+
+    @Singleton
+    @Provides
+    fun provideRetrofit(moshiConverterFactory: MoshiConverterFactory): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl(BuildConfig.BASE_URL)
+            .addConverterFactory(moshiConverterFactory)
+            .build()
+    }
+
+    @Singleton
+    @Provides
+    fun provideNewsApiService(retrofit: Retrofit): NewsApiService =
+        retrofit.create(NewsApiService::class.java)
+}
 
 
 ```
   
+  
+.
 ### 🟡 【書き方2】
-📚 【書き方１】MoshiModule.kt
+📚 【書き方2】MoshiModule.kt
 ```kotlin
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -131,7 +169,7 @@ class MoshiModule {
         }
 }
 ```
-📚 【書き方１】RetrofitModule.kt
+📚 【書き方2】RetrofitModule.kt
 ```kotlin
 import com.example.weatherapp.BuildConfig
 import com.example.weatherapp.main.WeatherApiService
@@ -169,48 +207,60 @@ object RetrofitModule {
 ```
   
   
+## 🟩 Retrofit2の自動生成用のInterfaceを作成
+```kotlin
+interface NewsApiService {
+
+    @GET("/v2/top-headlines")
+    suspend fun getTopHeadlines(): Response<ApiResponse>
+}
+
+```
+  
+### 🟡
+  
+  
+.
 ## 🟩 
 ```kotlin
 ```
   
 ### 🟡
   
-  
+ 
+. 
 ## 🟩 
 ```kotlin
 ```
   
 ### 🟡
   
-  
+ 
+. 
 ## 🟩 
 ```kotlin
 ```
   
 ### 🟡
   
-  
+ 
+. 
 ## 🟩 
 ```kotlin
 ```
   
 ### 🟡
   
-  
+ 
+. 
 ## 🟩 
 ```kotlin
 ```
   
 ### 🟡
   
-  
-## 🟩 
-```kotlin
-```
-  
-### 🟡
-  
-  
+ 
+. 
 ## 🟩 
 ```kotlin
 ```
