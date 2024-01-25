@@ -2,7 +2,8 @@
 ```kotlin
 ```
   
-### 🟡
+### 🟡参考コード
+https://developer.android.com/codelabs/basic-android-kotlin-compose-getting-data-internet?hl=ja#6
   
   
 ## 🟩 Retrofitの追加
