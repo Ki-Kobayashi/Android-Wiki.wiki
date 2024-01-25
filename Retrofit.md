@@ -229,7 +229,15 @@ interface NewsApiService {
   
   
 .
-## 🟩 
+## 🟩 戻り値型の「Call」「Response」の違い
+どちらも非同期処理としたい時に、使用する戻り値の型。
+
+* Call:　    Retrofit 2.6 ”より前”
+* Response:  Retrofit 2.6 ”以降”  
+  
+  
+※非同期にする必要がないなら、戻り値の型は、Response<T> とはせず、**ただの T** 。 
+  
 ```kotlin
 ```
   
