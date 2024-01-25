@@ -2,10 +2,17 @@
 ```kotlin
 ```
   
+
+### 🟡公式
+https://square.github.io/retrofit/  
+  
+  
+.
 ### 🟡参考コード
 https://developer.android.com/codelabs/basic-android-kotlin-compose-getting-data-internet?hl=ja#6
   
   
+.
 ## 🟩 Retrofitの追加
 
 🛑Retrofit を使用するには、Jsonコンバーターも必要になる（よく使用されるのは Moshi ）
