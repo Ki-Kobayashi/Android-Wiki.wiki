@@ -163,8 +163,13 @@ object ApiModule {
                 it.proceed(requestBuilder.build())
             }
             .addInterceptor(logInterceptor)
-            .readTimeout(10, TimeUnit.SECONDS)
-            .connectTimeout(10, TimeUnit.SECONDS)
+            // 以下3つのタイムアウト：定義なし＝デフォルト10秒がセットされる（※ほとんどの場合、デフォルトで問題ない＝定義不要）
+            // "接続タイムアウト"の設定：
+            .connectTimeout(30, TimeUnit.SECONDS)
+            //　読み取りタイムアウトの設定：個々の結果取得到着時間
+            .readTimeout(20, TimeUnit.SECONDS)
+            // データ送信タイムアウト設定：個々の書き込み IO 操作時間
+            .writeTimeout(25, TimeUnit.SECONDS)
             .build()
     }
 
