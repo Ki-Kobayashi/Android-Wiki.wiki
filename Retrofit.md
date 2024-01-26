@@ -17,14 +17,22 @@ https://developer.android.com/codelabs/basic-android-kotlin-compose-getting-data
 
 🛑Retrofit を使用するには、Jsonコンバーターも必要になる（よく使用されるのは Moshi ）
 
-## 🟡導入コードの確認
-https://square.github.io/retrofit/
-  
-  
-## 🟡導入バージョンの確認
+## 🟡導入コード・バージョンの確認
+**（コード）**  
+https://square.github.io/retrofit/  
+**（バージョン）**  
 ※下記の**ダウンロード項目の1行目末尾**に記載あり  
 https://github.com/square/retrofit?tab=readme-ov-file#download  
+  
+ 
+.   
+## 🟡導入バージョンの確認
 
+
+🛑 **「lib.version.toml」を使用する場合は、下記ページを参考にする**  
+https://github.com/Ki-Kobayashi/Android-Wiki/wiki/%E2%9C%A8%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AEVer%E7%AE%A1%E7%90%86%E3%81%AF%E3%80%8Clib.version.toml%E3%80%8D%E3%81%A7%EF%BC%81
+  
+  
 ```kotlin
     val retrofit_version = "2.9.0"
     implementation("com.squareup.retrofit2:retrofit:$retrofit_version")
@@ -47,6 +55,8 @@ https://github.com/square/retrofit?tab=readme-ov-file#download
   
 [Secrets Gradle](https://github.com/Ki-Kobayashi/Android-Wiki/wiki/Secrets-Gradle)  
   
+  
+.
 ### 💡 app / build.gradleの上部
 ```kotlin
 plugins {
