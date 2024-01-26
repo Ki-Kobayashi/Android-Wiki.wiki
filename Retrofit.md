@@ -45,7 +45,8 @@ https://github.com/Ki-Kobayashi/Android-Wiki/wiki/%E2%9C%A8%E3%83%A9%E3%82%A4%E3
 
    // Retrofit2でデバッグ用にログ出力するやつ
    // https://github.com/square/okhttp/tree/master/okhttp-logging-interceptor
-   val 
+   val okhttp_logging = "4.12.0"
+   implementation("com.squareup.okhttp3:logging-interceptor:$okhttp_logging")
 
 ```
   
