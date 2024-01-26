@@ -99,43 +99,26 @@ plugins {
   
 .
 # 🟩 Moduleを追加する
-
-## 🟡【書き方１】
-### 💡 【書き方１】MoshiModule.kt
+Moduleの分け方は、以下の2種がある  
+* パッケージ単位でまとめる
+* 機能単位でまとめる（以下例はコッチ）  
+  
+.
+## 🟡ApiModule.kt
 ```kotlin
+import com.example.udmnewsapiclient.BuildConfig
+import com.example.udmnewsapiclient.data.api.NewsApiService
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import retrofit2.converter.moshi.MoshiConverterFactory
-import javax.inject.Singleton
-
-@Module
-@InstallIn(SingletonComponent::class)
-class MoshiModule {
-    @Provides
-    @Singleton
-    fun provideMoshi(): MoshiConverterFactory {
-        val moshi = Moshi.Builder()
-            .add(KotlinJsonAdapterFactory())
-            .build()
-        return MoshiConverterFactory.create(moshi)
-    }
-}
-```
-
-### 💡 【書き方１】RetrofitModule.kt
-```kotlin
-import com.example.udmnewsapiclient.BuildConfig
-import com.example.udmnewsapiclient.data.api.NewsApiService
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
 
@@ -144,7 +127,56 @@ import javax.inject.Singleton
  */
 @Module
 @InstallIn(SingletonComponent::class)
-object RetrofitModule {
+object ApiModule {
+    /**
+     * Retrofit2でデバッグ用にログ出力する設定
+     *   https://github.com/square/okhttp/tree/master/okhttp-logging-interceptor
+     *   https://square.github.io/okhttp/features/interceptors/
+     *   
+     * ◆ログレベル
+     *      logger.levelで渡しているlevelには4種あり、出力の詳細さが変わる
+     *      ★ NONE
+     *        ログを出力しない
+     *      ★ BASIC
+     *        リクエストラインとレスポンスラインのみを出力
+     *      ★ HEADER
+     *        BASICのログに加えてリクエストヘッダとレスポンスヘッダが出力される
+     *      ★ BODY
+     *        HEADERのログに加えて、クエストボディとレスポンスボディが出力される
+     */
+    @Singleton
+    @Provides
+    fun provideOkhttpClient(): OkHttpClient {
+        val logInterceptor = HttpLoggingInterceptor().apply {
+            level = HttpLoggingInterceptor.Level.BODY
+        }
+        return OkHttpClient.Builder()
+            .addInterceptor {
+                // 💡【下記処理について】
+                // 　　　　特にリクエストに変更を加えたいが元のリクエストを変更せずに残したい場合に有用な処理
+
+                // リクエストからHTTPのURLを取得
+                val httpUrl = it.request().url
+                // 元のリクエストからコピーを作成し、url(httpUrl)メソッドを使用して新しいURLに更新
+                val requestBuilder = it.request().newBuilder().url(httpUrl)
+                // 更新されたリクエストを使って処理を継続
+                it.proceed(requestBuilder.build())
+            }
+            .addInterceptor(logInterceptor)
+            .readTimeout(10, TimeUnit.SECONDS)
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .build()
+    }
+
+
+    @Singleton
+    @Provides
+    fun provideMoshi(): MoshiConverterFactory {
+        val moshi = Moshi.Builder()
+            .add(KotlinJsonAdapterFactory())
+            .build()
+        return MoshiConverterFactory.create(moshi)
+    }
 
     @Singleton
     @Provides
@@ -161,73 +193,6 @@ object RetrofitModule {
         retrofit.create(NewsApiService::class.java)
 }
 
-
-```
-  
-  
-.
-## 🟡 【書き方2】
-### 📚 【書き方2】MoshiModule.kt
-```kotlin
-import com.squareup.moshi.Moshi
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
-
-/**
- * Created by K.Kobayashi on 2022/05/19.
- */
-@Module
-@InstallIn(SingletonComponent::class)
-class MoshiModule {
-
-        @Singleton
-        @Provides
-        fun provideMoshi(): Moshi {
-                return Moshi.Builder()
-                        .add(KotlinJsonAdapterFactory())
-                        .build()
-        }
-}
-```
-### 📚 【書き方2】RetrofitModule.kt
-```kotlin
-import com.example.weatherapp.BuildConfig
-import com.example.weatherapp.main.WeatherApiService
-import com.squareup.moshi.Moshi
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
-import retrofit2.Retrofit
-import retrofit2.converter.moshi.MoshiConverterFactory
-import javax.inject.Singleton
-
-
-/**
- * Created by K.Kobayashi on 2022/05/19.
- */
-@Module
-@InstallIn(SingletonComponent::class)
-object RetrofitModule {
-
-        @Singleton
-        @Provides
-        fun provideRetrofit(moshi: Moshi): Retrofit {
-                return Retrofit.Builder()
-                        .baseUrl(BuildConfig.BASE_URL)
-                        .addConverterFactory(MoshiConverterFactory.create(moshi))
-                        .build()
-        }
-
-        @Singleton
-        @Provides
-        fun provideWeatherApiService(retrofit: Retrofit): WeatherApiService =
-                retrofit.create(WeatherApiService::class.java)
-}
 ```
   
   
