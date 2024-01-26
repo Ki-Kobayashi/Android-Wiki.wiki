@@ -1,27 +1,27 @@
-## 🟩 
+# 🟩 
 ```kotlin
 ```
   
 
-### 🟡公式
+## 🟡公式
 https://square.github.io/retrofit/  
   
   
 .
-### 🟡参考コード
+## 🟡参考コード
 https://developer.android.com/codelabs/basic-android-kotlin-compose-getting-data-internet?hl=ja#6
   
   
 .
-## 🟩 Retrofitの追加
+# 🟩 Retrofitの追加
 
 🛑Retrofit を使用するには、Jsonコンバーターも必要になる（よく使用されるのは Moshi ）
 
-### 🟡導入コードの確認
+## 🟡導入コードの確認
 https://square.github.io/retrofit/
   
   
-### 🟡導入バージョンの確認
+## 🟡導入バージョンの確認
 ※下記の**ダウンロード項目の1行目末尾**に記載あり  
 https://github.com/square/retrofit?tab=readme-ov-file#download  
 
@@ -34,15 +34,20 @@ https://github.com/square/retrofit?tab=readme-ov-file#download
     implementation("com.squareup.moshi:moshi:$moshi_version")
     implementation("com.squareup.moshi:moshi-kotlin:$moshi_version")
     ksp("com.squareup.moshi:moshi-kotlin-codegen:$moshi_version")
+
+   // Retrofit2でデバッグ用にログ出力するやつ
+   // https://github.com/square/okhttp/tree/master/okhttp-logging-interceptor
+   val 
+
 ```
   
   
 .
-## 🟩 API_KEY　や BASE_URL を安全に管理する「secrets-gradle」も追加
+# 🟩 API_KEY　や BASE_URL を安全に管理する「secrets-gradle」も追加
   
 [Secrets Gradle](https://github.com/Ki-Kobayashi/Android-Wiki/wiki/Secrets-Gradle)  
   
-💡 app / build.gradleの上部
+### 💡 app / build.gradleの上部
 ```kotlin
 plugins {
     id("com.android.application")
@@ -54,7 +59,7 @@ plugins {
 ```
   
 .
-💎 proj / build.gradleの上部
+### 💎 proj / build.gradleの上部
 ```kotlin
 buildscript {
     dependencies {
@@ -73,7 +78,7 @@ plugins {
 
   
 .
-## 🟩 AndroidManifestから、インターネットを使用できるようにする
+# 🟩 AndroidManifestから、インターネットを使用できるようにする
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -82,10 +87,10 @@ plugins {
   
   
 .
-## 🟩 Moduleを追加する
+# 🟩 Moduleを追加する
 
-### 🟡【書き方１】
-💡 【書き方１】MoshiModule.kt
+## 🟡【書き方１】
+### 💡 【書き方１】MoshiModule.kt
 ```kotlin
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -110,7 +115,7 @@ class MoshiModule {
 }
 ```
 
-💡 【書き方１】RetrofitModule.kt
+### 💡 【書き方１】RetrofitModule.kt
 ```kotlin
 import com.example.udmnewsapiclient.BuildConfig
 import com.example.udmnewsapiclient.data.api.NewsApiService
@@ -150,8 +155,8 @@ object RetrofitModule {
   
   
 .
-### 🟡 【書き方2】
-📚 【書き方2】MoshiModule.kt
+## 🟡 【書き方2】
+### 📚 【書き方2】MoshiModule.kt
 ```kotlin
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -177,7 +182,7 @@ class MoshiModule {
         }
 }
 ```
-📚 【書き方2】RetrofitModule.kt
+### 📚 【書き方2】RetrofitModule.kt
 ```kotlin
 import com.example.weatherapp.BuildConfig
 import com.example.weatherapp.main.WeatherApiService
@@ -215,7 +220,7 @@ object RetrofitModule {
 ```
   
   
-## 🟩 Retrofit2の自動生成用のInterfaceを作成
+# 🟩 Retrofit2の自動生成用のInterfaceを作成
 ```kotlin
 interface NewsApiService {
 
@@ -225,11 +230,11 @@ interface NewsApiService {
 
 ```
   
-### 🟡
+## 🟡
   
   
 .
-## 🟩 戻り値型の「Call」「Response」の違い
+# 🟩 戻り値型の「Call」「Response」の違い
 どちらも非同期処理としたい時に、使用する戻り値の型。
 
 * Call:　    Retrofit 2.6 ”より前”
@@ -241,45 +246,124 @@ interface NewsApiService {
 ```kotlin
 ```
   
-### 🟡
+## 🟡
   
+   
+    
+
+.
+# 🟩  
+  
+  
+## 🟡 
  
-. 
-## 🟩 
 ```kotlin
 ```
   
-### 🟡
+    
   
+.
+# 🟩
+  
+  
+  
+## 🟡 
  
-. 
-## 🟩 
 ```kotlin
 ```
   
-### 🟡
+    
   
+.
+# 🟩  
+
+  
+  
+## 🟡
+
  
-. 
-## 🟩 
 ```kotlin
 ```
   
-### 🟡
+    
   
+.
+# 🟩  
+
+  
+  
+## 🟡
+
  
-. 
-## 🟩 
 ```kotlin
 ```
   
-### 🟡
+    
   
+.
+# 🟩  
+
+  
+  
+## 🟡
+
  
-. 
-## 🟩 
 ```kotlin
 ```
   
-### 🟡
+    
+  
+.
+# 🟩  
+
+  
+  
+## 🟡
+
+ 
+```kotlin
+```
+  
+    
+  
+.
+# 🟩  
+
+  
+  
+## 🟡
+
+ 
+```kotlin
+```
+  
+    
+  
+.
+# 🟩  
+
+  
+  
+## 🟡
+
+ 
+```kotlin
+```
+  
+    
+  
+.
+# 🟩  
+
+  
+  
+## 🟡
+
+ 
+```kotlin
+```
+  
+    
+  
+.
   
