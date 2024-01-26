@@ -15,7 +15,7 @@ https://developer.android.com/studio/build/migrate-to-catalogs?hl=ja
   
 .
 # 🟩  作成手順１ : 新規プロジェクト時に作成する場合
-下記を設定する
+下記を設定する  
 ![image](https://github.com/Ki-Kobayashi/Android-Wiki/assets/98465811/70da76f5-55b7-4d9e-a9ad-534819342ee0)
   
   
