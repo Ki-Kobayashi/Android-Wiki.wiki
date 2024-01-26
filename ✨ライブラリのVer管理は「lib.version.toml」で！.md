@@ -11,10 +11,16 @@ https://developer.android.com/studio/build/migrate-to-catalogs?hl=ja
 
 * 「lib.version.toml」でも新しいバージョンがあるときに、ハイライトされる
   
-    
+  
   
 .
-# 🟩  作成手順
+# 🟩  作成手順１ : 新規プロジェクト時に作成する場合
+下記を設定する
+![image](https://github.com/Ki-Kobayashi/Android-Wiki/assets/98465811/70da76f5-55b7-4d9e-a9ad-534819342ee0)
+  
+  
+.
+# 🟩  作成手順２ : 途中から追加する場合
 1. どこでもいいから右クリックメニューから、New -> VersionCatalogを選択  
 ![image](https://github.com/Ki-Kobayashi/Android-Wiki/assets/98465811/5ca0f5e0-4019-4bab-82de-6c8663b0d225)  
 2. 名前（デフォは「lib」）をつけると、空のtomlファイルが作成される([lib.version.toml])  
