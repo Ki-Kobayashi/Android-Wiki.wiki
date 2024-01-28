@@ -25,7 +25,7 @@
        * [[ViewModel内でString.xml呼ぶ]]
  * [[💎JetPack Compose]]
     * [[✨速習]]
-    * [[1. ライフサイクルと再コンポーズ]]
+    * [[ライフサイクルと再コンポーズ]]
     * [[2. Composable 状態 について（remember rememberSaveable ViewModel） ]]
     * [[@Immutable と @Stable の使い分け]]
     * [[Modifier]]
