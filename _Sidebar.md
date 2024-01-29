@@ -32,6 +32,7 @@
     * [[Modifier]]
     * [[LaunchedEffect]]
     * [[Accompanistの使い所]]
+ * [[💎自動テスト]]
  * [[🟪 Kotlin]]
     * [[非同期を使用するケース]]
     * [[ジェネリクス：out, in]]
