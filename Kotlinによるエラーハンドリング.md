@@ -20,6 +20,7 @@ https://jp-seemore.com/app/14686/#toc5
 # 🟩 TRY-CATCH構文の基本
 アプリケーションが予期せぬエラーでクラッシュすることを防ぐことができます。  
   
+## 🟡 例１
 ```kotlin
 fun main() {
     val file = File("example.txt")
@@ -43,6 +44,7 @@ fun main() {
 
 ```
   
+## 🟡 例２
 ```kotlin
 // カスタム例外クラスの定義
 class CustomException(val errorCode: Int, message: String) : Exception(message)
@@ -211,23 +213,108 @@ main関数終了
     
   
 .
-# 🟩    
+# 🟩 ライブラリを使用したエラーハンドリング   
+
+## 🟡【Either】
+【io.arrow-kt:arrow-core】ライブラリのインストール
 ```kotlin
+implementation("io.arrow-kt:arrow-core:0.13.2")
 ```
-
   
-  
-## 🟡
+💡慣習として・・・  
 
- 
+* Left: Error
+* Right: Success  
+  
 ```kotlin
+import arrow.core.Either
+import arrow.core.left
+import arrow.core.right
+
+fun divide(a: Int, b: Int): Either<String, Int> {
+    return if (b == 0) {
+        "0で割ることはできません".left()
+    } else {
+        (a / b).right()
+    }
+}
+
+fun main() {
+    val result = divide(10, 2)
+    when (result) {
+        is Either.Left -> println(result.value)
+        is Either.Right -> println(result.value)
+    }
+}
+```
+  
+  
+## 🟡【Result型】
+Kotlinには、「Result」という型があり、これを使うと戻り値としてエラーを返すことができる。  
+Result型は、成功時の値もしくは失敗時の例外を保持する。  
+  
+※特にインストールするものなし   
+  
+### 🚨【方法１】エラーを返すとき
+```kotlin
+fun safeDivide(a: Int, b: Int): Result<Int> {
+    return try {
+        Result.success(a / b)
+    } catch (e: ArithmeticException) {
+        Result.failure(e)
+    }
+}
+```
+  
+### 🚨【方法２】エラーを返す ＋ 取り出すとき
+```kotlin
+
+// 返す
+val result: Result<String> = runCatching { functionThatMightThrow() }
+
+// 取り出す
+val value: String = result.getOrElse { "default" }
+
+```
+  
+### 💎エラーを ”取り出す” とき
+```kotlin
+val result = safeDivide(10, 0)
+if (result.isSuccess) {
+    println("成功! 結果は: ${result.getOrNull()}")
+} else {
+    println("失敗! エラー: ${result.exceptionOrNull()?.message}")
+}
 ```
   
     
   
 .
-# 🟩  
+# 🟩  Kotlinでのエラーハンドリング: ベストプラクティス
 ```kotlin
+sealed class Result<out T> {
+    data class Success<out T>(val value: T) : Result<T>()
+    data class Failure(val error: Throwable) : Result<Nothing>()
+
+    fun <R> map(transform: (T) -> R): Result<R> = when (this) {
+        is Success -> Success(transform(value))
+        is Failure -> this
+    }
+}
+
+fun divide(a: Int, b: Int): Result<Int> {
+    return if (b == 0) {
+        Result.Failure(ArithmeticException("0での除算はできません"))
+    } else {
+        Result.Success(a / b)
+    }
+}
+
+val result = divide(10, 2)
+when (result) {
+    is Result.Success -> println("結果: ${result.value}")
+    is Result.Failure -> println("エラー: ${result.error.message}")
+}
 ```  
 
   
