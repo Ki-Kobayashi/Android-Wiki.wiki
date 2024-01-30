@@ -215,8 +215,9 @@ main関数終了
 .
 # 🟩 ライブラリを使用したエラーハンドリング   
 
-## 🟡【Either】
+## 🟡ライブラリ：【Either（Arrow）】
 【io.arrow-kt:arrow-core】ライブラリのインストール
+https://arrow-kt.io/
 ```kotlin
 implementation("io.arrow-kt:arrow-core:0.13.2")
 ```
@@ -249,7 +250,7 @@ fun main() {
 ```
   
   
-## 🟡【Result型】
+## 🟡Kotlin 標準：【Result型】
 Kotlinには、「Result」という型があり、これを使うと戻り値としてエラーを返すことができる。  
 Result型は、成功時の値もしくは失敗時の例外を保持する。  
   
@@ -289,10 +290,167 @@ val result: Result<String> = runCatching { functionThatMightThrow() }
 val value: String = result.getOrElse { "default" }
 
 ```
+  
+  
+.  
+## 🟡ライブラリ：【kotlin-result】
+https://github.com/michaelbull/kotlin-result  
+[kotlin-result 入門](https://blog.nnn.dev/entry/2023/06/22/110000)  
+[Kotlin における型の世界と エラーハンドリング / Type World and Error Handling in Kotlin](https://speakerdeck.com/makomakok/type-world-and-error-handling-in-kotlin)  
+
+### 🚨エラーを返す ＋ 取り出すとき
+Ok は成功値、 Err 失敗値を表すクラスで、それぞれ Result を継承しています。
+
+利用側は、 Result のインタフェースを使用し、**Ok か Err の型を確定させないとそれぞれ値を取り出すことができません**
+
+```kotlin
+enum class ErrorCode {
+    ZERO_DIVISION_ERROR
+}
+
+fun div(a: Int, dividedBy: Int): Result<Int, ErrorCode> {
+    return if (dividedBy == 0) {
+        return Err(ErrorCode.ZERO_DIVISION_ERROR)
+    } else {
+        Ok(a / dividedBy)
+    }
+}
+
+fun main() {
+    when (val result = div(10, 0)) {
+        is Ok -> println(result.value)
+        is Err -> throw ArithmeticException()
+    }
+}
+```
+  
+  
+.  
+### 💎【koltin-result】拡張関数が多数提供されている
+👇例１👇
+```kotlin
+// findの結果がnullであれば NotFoundException に変換する
+userRepository.find().toResultOr(::NotFoundException)
+
+val value = div(10, 0)
+    // 成功値のIntをBigDecimalに変換する
+    .map { it.toBigDecimal() }
+    // エラーコードを例外に変換する
+    .mapError {
+        when (it) {
+            ErrorCode.ZERO_DIVISION_ERROR -> ArithmeticException()
+        }
+    }
+    //  ResultがOkであれば値を取り出し、ErrであればThrowableをthrowする
+    .getOrThrow()
+```
+  
+.  
+👇例１👇
+https://speakerdeck.com/yuitosato/kotlin-functional-multi-error-handling
+```kotlin
+// ユーザー名を表すデータクラス
+data class UserName(
+    val value: String,
+) {
+    companion object {
+        fun of(value: String): Result<UserName, IllegalArgumentException> {
+            return value.let {
+                if (it.isBlank()) {
+                    Err(IllegalArgumentException("ユーザー名は必須です"))
+                } else {
+                    Ok(it)
+                }
+            }.andThen {
+                if (it.length > 20) {
+                    Err(IllegalArgumentException("ユーザー名は20文字以内で入力してください"))
+                } else {
+                    Ok(it)
+                }
+            }.map {
+                UserName(it)
+            }
+        }
+    }
+}
+
+// ユーザーコードを表すデータクラス
+data class UserCode(
+    val value: String,
+) {
+    companion object {
+        fun of(value: String): Result<UserCode, IllegalArgumentException> {
+            return value.let {
+                if (it.isBlank()) {
+                    Err(IllegalArgumentException("コードは必須です"))
+                } else {
+                    Ok(it)
+                }
+            }.andThen {　// 💡前の結果が、成功なら実行
+                if (it.length > 20) {
+                    Err(IllegalArgumentException("コードは20文字以内で入力してください"))
+                } else {
+                    Ok(it)
+                }
+            }.map { // 💡前の結果が、成功した場合に変換関数を適用して新しい Result を生成
+                UserCode(it)
+            }
+        }
+    }
+}
+
+// ユーザーを表すデータクラス
+data class User(
+    val name: UserName,
+    val code: UserCode,
+)
+
+// CSVの行を表すデータクラス
+data class Row(
+    val userName: String,
+    val code: String,
+)
+
+// CSVの行リストをユーザーオブジェクトリストに変換する拡張関数
+fun List<Row>.toUsers(): List<Result<User, List<IllegalArgumentException>>> {
+    return this.map { row ->
+　　　　// ユーザー名とユーザーコードをそれぞれバリデーションし、結果をResult型で取得
+        val userNameResult = UserName.of(row.userName)
+        val userCodeResult = UserCode.of(row.code)
+       // 💡zip: 複数の Result をまとめて、すべてが成功した場合に処理を行う関数
+        zip(
+            { userNameResult },
+            { userCodeResult },
+            { userName, userCode -> User(userName, userCode) }
+        // 💡mapError：エラーを変換するために使用される
+        ).mapError { getAllErrors(userNameResult, userCodeResult) }　// 💡getAllErrors 関数がエラーをまとめるために利用
+    }
+}
+
+fun main(rows: List<Row>) {
+    rows
+        .toUsers()
+        .partition() // 💡List<Result<T, E>> を Pair<List<Ok<T>>, List<Err<E>>> に分割するための便利なメソッド。成功と失敗のリストを分けて取得
+        .let { (oks, errs) ->
+            if (errs.isNotEmpty()) {
+                throw IllegalArgumentException(
+                    errs
+                        .flatten()
+                        .map { it.message }
+                        .joinToString("\n")
+                )
+            } else {
+                userRepository.save(oks)
+            }
+        }
+}
+```
  
   
 .
 # 🟩  Kotlinでのエラーハンドリング: ベストプラクティス
+https://zenn.dev/loglass/articles/try-using-kotlin-result#kotlin-result-%E4%BB%A5%E5%A4%96%E3%81%AE%E9%81%B8%E6%8A%9E%E8%82%A2
+
 ```kotlin
 sealed class Result<out T> {
     data class Success<out T>(val value: T) : Result<T>()
