@@ -266,16 +266,6 @@ fun safeDivide(a: Int, b: Int): Result<Int> {
 }
 ```
   
-### 🚨【方法２】エラーを返す ＋ 取り出すとき
-```kotlin
-
-// 返す
-val result: Result<String> = runCatching { functionThatMightThrow() }
-
-// 取り出す
-val value: String = result.getOrElse { "default" }
-
-```
   
 ### 💎エラーを ”取り出す” とき
 ```kotlin
@@ -287,7 +277,19 @@ if (result.isSuccess) {
 }
 ```
   
-    
+   
+.  
+### 🚨【方法２】エラーを返す ＋ 取り出すとき
+```kotlin
+
+// 返す
+val result: Result<String> = runCatching { functionThatMightThrow() }
+
+// 取り出す
+val value: String = result.getOrElse { "default" }
+
+```
+ 
   
 .
 # 🟩  Kotlinでのエラーハンドリング: ベストプラクティス
