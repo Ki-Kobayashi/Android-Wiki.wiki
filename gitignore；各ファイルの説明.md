@@ -1,5 +1,6 @@
 🌟参考  
 https://qiita.com/gottie/items/a60aed29a40155061e88
+https://qiita.com/gottie/items/a60aed29a40155061e88
   
   
 # 🟩 【.idea系】管理した方がいいファイル（チーム開発の場合）  
@@ -7,6 +8,7 @@ https://qiita.com/gottie/items/a60aed29a40155061e88
 * プロジェクトで使用するJavaSDKのバージョン情報を定義するファイル
 * プロジェクトを複数人で開発する場合には開発者で足並みを揃えた方がいい
 * ProjectRootManagerでJavaSDKのバージョン情報が定義されてる  
+🚨ユーザ固有のファイルパスで生成される場合ある。その場合は適宜 $PROJECT_DIR$ に置き換える。
   
 ## 🟡.idea/compiler.xml
 * [コンパイル](https://d.hatena.ne.jp/keyword/%A5%B3%A5%F3%A5%D1%A5%A4%A5%EB)時の[Java](https://d.hatena.ne.jp/keyword/Java)のバージョン情報を定義するファイル
@@ -50,7 +52,9 @@ https://www.toptal.com/developers/gitignore
     
   
 .
-# 🟩    
+# 🟩設定(GUI)をプロジェクトの設定ファイルに反映させる。　　
+「Settings」->「Editor」->「Code Style」  
+SchemeをDefaultからProjectに変更する。      
 ```kotlin
 ```
 
