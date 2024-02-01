@@ -16,6 +16,7 @@ LaunchedEffectは以下のように定義されており、
   
 を渡せるようになっています。    
   
+## 🟡 LaunchedEffectの定義
 ```kotlin
 @Composable
 @NonRestartableComposable
@@ -36,6 +37,7 @@ LaunchedEffectは上記の定義にしたがって、以下のような任意の
 * または再コンポジションした時  
   
 に実行したい処理をサスペンド関数内で呼び出す
+## 🟡 使用例１
 ```kotlin
 LaunchedEffect(key) {
     // コンポジションに入場した時、または再コンポジションした時に実行したい処理をサスペンド関数内で呼び出す
@@ -43,6 +45,7 @@ LaunchedEffect(key) {
 }
 ```
   
+## 🟡 使用例２
 ```kotlin
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
