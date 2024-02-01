@@ -36,7 +36,7 @@ class MainActivity : ComponentActivity() {
 * **ViewModelを渡す**のも、「MyApp.kt（NavHost定義箇所）」で一元管理する
 * onBackなどの**画面遷移に関わるアクション**も、コールバックとして「MyApp.kt（NavHost定義箇所）」で一元管理する  
   
-  
+.   
 以下は、上記の下2つを満たすコード例。  
   
 .  
