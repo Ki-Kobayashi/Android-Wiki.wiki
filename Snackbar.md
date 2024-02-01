@@ -49,7 +49,7 @@ private fun EditTaskScreen(
                 // 💎TODO: 【SnackBarの表示】
                 snackbarHostState.showSnackbar(message = uiState.errMessage)
                 // 💎TODO: 【非同期内でstringリソース値を呼ぶ方法👇】　@Composable内でないため、stringResorcesは使用不可
-//                snackbarHostState.showSnackbar(message = context.getString(R.string.xxx_xxx))
+                snackbarHostState.showSnackbar(message = context.getString(R.string.xxx_xxx))
                 changeIdle()
             }
 
