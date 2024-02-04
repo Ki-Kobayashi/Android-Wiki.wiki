@@ -380,7 +380,7 @@ fun getUser(@Path("username") username: String): Response<User>
 .  
 ### 💎動的指定
   
-```json
+```kotlin
 @GET("user")
 fun getUser(@Header("Authorization") authorization: String): Response<User>
 ```
@@ -393,7 +393,7 @@ fun getUser(@Header("Authorization") authorization: String): Response<User>
   
 https://randomuser.me/api  
   
-```kotlin
+```json
 {
     "info": {
         "page": 1, 
