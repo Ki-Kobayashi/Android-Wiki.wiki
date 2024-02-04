@@ -39,7 +39,14 @@ main関数終了
 https://github.com/michaelbull/kotlin-result  
 [kotlin-result 入門](https://blog.nnn.dev/entry/2023/06/22/110000)  
 [Kotlin における型の世界と エラーハンドリング / Type World and Error Handling in Kotlin](https://speakerdeck.com/makomakok/type-world-and-error-handling-in-kotlin)  
-
+### 💎build.gradle追加
+```kotlin
+val result_version = "1.1.18"
+    implementation("com.michael-bull.kotlin-result:kotlin-result:$result_version")
+```
+  
+  
+. 
 ### 🚨エラーを返す ＋ 取り出すとき
 Ok は成功値、 Err 失敗値を表すクラスで、それぞれ Result を継承しています。
 
