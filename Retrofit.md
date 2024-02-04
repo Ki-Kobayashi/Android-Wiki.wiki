@@ -577,6 +577,7 @@ APIを定義したinterfaceをインスタンス化します
   
 .  
 ## 🟡 同期
+```kotlin
 try {
       val response = API.apiDemo().execute()
       if (response.isSuccessful()) {
@@ -587,13 +588,15 @@ try {
 } catch (e: IOException e) {
       e.printStackTrace()
 }  
+```
+
   
   
 .  
 ## 🟡 非同期
 参考ソースはJavaですが、こんな感じで非同期にします。
 ただお勧めとしてはRxJavaを利用すると、スッキリかけます。
-
+```kotlin
 API.apiDemo().enqueue(new Callback<RandomUserDemo>() {
          @Override
          public void onResponse(Call<RandomUserDemo> call, retrofit2.Response<RandomUserDemo> response) {
@@ -604,6 +607,8 @@ API.apiDemo().enqueue(new Callback<RandomUserDemo>() {
          public void onFailure(Call<RandomUserDemo> call, Throwable t) {
          }
 });
+```
+
   
   
 ## 🟡 
