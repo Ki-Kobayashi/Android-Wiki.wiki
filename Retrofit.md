@@ -233,7 +233,8 @@ interface NewsApiService {
     
 
 .
-# 🟩  
+# 🟩  以降の引用参考サイト
+https://qiita.com/SYABU555/items/3b280a8e81d2cc897383
 
 [Retrofit2公式サイト](http://square.github.io/retrofit/)に謳われているとおり、簡単にAPIコールするためのライブラリです。
 また、バックグラウンドで行なってコールバックを指定することも簡単にできます。
