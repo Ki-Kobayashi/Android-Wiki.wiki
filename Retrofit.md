@@ -237,7 +237,9 @@ interface NewsApiService {
 
 [Retrofit2公式サイト](http://square.github.io/retrofit/)に謳われているとおり、簡単にAPIコールするためのライブラリです。
 また、バックグラウンドで行なってコールバックを指定することも簡単にできます。
-
+  
+  
+.
 # 🟩アノテーション
 APIを表現、定義します。　　
 例えば、こちらのフリーAPIを参考にさせてもらいます　　
@@ -264,7 +266,9 @@ interface NewsApiService {
   
 パラメータの渡し方、パスの作成方法など、  
 細かい使い方にも触れておきます  
-
+  
+  
+.
 # 🟩 REQUEST METHOD
 もっともシンプルな形    
 ```kotlin
@@ -277,8 +281,9 @@ interface NewsApiService {
 ```
   
 これはGETに限らず、POST、PUTも同様です  
+   
   
-  
+. 
 ## 🟡 @Path
 URLのパス途中に何かを入れたい場合はこのように  
 `{}`で囲んで命名し、`@Path` をNameと一緒に定義することで、渡したパラメータがURLパスの中に代入されます  
@@ -289,6 +294,7 @@ fun groupList(@Path("id") groupId : Int) : Response<List<User>>
 ```
   
   
+.
 ## 🟡 @Query
 URLの最後につく?以降の要素はこのように書きます　
   　
@@ -303,6 +309,7 @@ https://randomuser.me/group/3/users?sort=desc
 注意：例なので、動くURLではないです  
   
   
+.
 ## 🟡 @BODY
 あるインスタンスがもつ要素をkey, value変換して  
 APIで送りたい、というときには、そのインスタンスクラスを引数にするインターフェースを用意し、@Bodyをつけます。  
@@ -378,7 +385,8 @@ fun getUser(@Path("username") username: String): Response<User>
 fun getUser(@Header("Authorization") authorization: String): Response<User>
 ```
   
-
+  
+.  
 # 🟩 Model
 受け取り（あるいは送信）するデータのModelクラスを作成します。  
 今回は例として、こちらのvalueがランダムになるフリーAPIをお借りします  
@@ -455,7 +463,8 @@ data class Result(var gender: String,
                   var cell: String)
 ```
   
-
+  
+.  
 ## 🟡 Gson利用の場合のモデル
   
 Key名と変数名を違うものにしたい、という場合は  
@@ -474,6 +483,8 @@ data class IdMap(var name: String,
                  var value: String)
 ```
   
+  
+.  
 ## 🟡 @Transient 
 逆に、key,value に変換したくない要素もあると思います。  
 そんなときはTransientを使いましょう。  
@@ -493,7 +504,7 @@ data class IdMap(@Transient var id: Long,
 ```
   
   
-
+.  
 # 🟩 HttpClient
 ログやヘッダー、基底URLの定義などを行い、  
 HttpClientを作成します  
@@ -561,9 +572,10 @@ APIを定義したinterfaceをインスタンス化します
 # 以降古いやり方：🟩Execute（※注意※ Callが戻り値の古いやり方？）
 
 ***
-ｌｐ、
 実行は以下のように行います
-
+  
+  
+.  
 ## 🟡 同期
 try {
       val response = API.apiDemo().execute()
@@ -574,7 +586,10 @@ try {
       }
 } catch (e: IOException e) {
       e.printStackTrace()
-}
+}  
+  
+  
+.  
 ## 🟡 非同期
 参考ソースはJavaですが、こんな感じで非同期にします。
 ただお勧めとしてはRxJavaを利用すると、スッキリかけます。
