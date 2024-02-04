@@ -234,6 +234,361 @@ interface NewsApiService {
 
 .
 # 🟩  
+
+[Retrofit2公式サイト](http://square.github.io/retrofit/)に謳われているとおり、簡単にAPIコールするためのライブラリです。
+また、バックグラウンドで行なってコールバックを指定することも簡単にできます。
+
+# 🟩アノテーション
+APIを表現、定義します。　　
+例えば、こちらのフリーAPIを参考にさせてもらいます　　
+https://randomuser.me/api　　
+　　
+このとき、ここで定義するのは規定URL https://randomuser.me/ 以降の部分になります　　
+
+```kotlin
+interface NewsApiService {
+
+    @GET("/v2/top-headlines")
+    suspend fun getTopHeadlines(
+        @Query("country")
+        country: String,
+        @Query("page")
+        page: Int,
+        @Query("apiKey")
+        apiKey: String = BuildConfig.NEWS_API_KEY,
+    ): Response<NewsResponse>
+}
+```
+  
+もちろん、[@POST](https://qiita.com/POST), [@PUT](https://qiita.com/PUT) も用意される。  
+  
+パラメータの渡し方、パスの作成方法など、  
+細かい使い方にも触れておきます  
+
+# 🟩 REQUEST METHOD
+もっともシンプルな形    
+```kotlin
+@GET("users/list")
+```
+
+このように直接Queryパラメータを書くことも可能です  
+```kotlin
+@GET("users/list?sort=desc")
+```
+  
+これはGETに限らず、POST、PUTも同様です  
+  
+  
+## 🟡 @Path
+URLのパス途中に何かを入れたい場合はこのように  
+`{}`で囲んで命名し、`@Path` をNameと一緒に定義することで、渡したパラメータがURLパスの中に代入されます  
+  
+```kotlin
+@GET("group/{id}/users")
+fun groupList(@Path("id") groupId : Int) : Response<List<User>>
+```
+  
+  
+## 🟡 @Query
+URLの最後につく?以降の要素はこのように書きます　
+  　
+```kotlin
+@GET("group/{id}/users")
+fun groupList(@Path("id") groupId: Int, @Query("sort") sort: String): Response<List<User>>
+```
+  
+これを実行すると、以下のようなURLになる  
+  
+https://randomuser.me/group/3/users?sort=desc  
+注意：例なので、動くURLではないです  
+  
+  
+## 🟡 @BODY
+あるインスタンスがもつ要素をkey, value変換して  
+APIで送りたい、というときには、そのインスタンスクラスを引数にするインターフェースを用意し、@Bodyをつけます。  
+```kotlin
+@POST("users/new")
+fun createUser(@Body user: User): Response<User>
+```
+  
+ここでのUserは、後述する自作Modelクラスであり、  
+どのKeyがどのインスタンス変数に該当するかというのを記載する必要がありますが、  
+そうすることで自動的に変換してJsonに変換して送ることができます  
+  
+  
+.  
+## 🟡 @FormUrlEncoded + @Field
+変数をkey, valueで変換して送りたい場合（Form指定）は  
+以下のように@FormUrlEncodedをつけ、送りたいデータには@Fieldをつけます。  
+  
+```kotlin
+@FormUrlEncoded
+@POST("user/edit")
+fun updateUser(@Field("first_name") first: String, @Field("last_name") last: String): Response<User>
+```
+  
+また、**Multipart との併用はできません**  
+  
+  
+.  
+## 🟡 @Multipart
+Maltipart指定してデータを送りたい場合にも
+以下のように`@Multipart`をつけ、送りたいデータには@Partあるいは`@PartMap`をつけます。
+  
+```kotlin
+@Multipart
+@PUT("user/photo")
+fun updateUser(@Part("photo") photo: RequestBody, @Part("description") description: RequestBody): Response<User>
+```
+  
+また、`FormUrlEncodedとの併用はできません`
+  
+  
+.  
+## 🟡 @Headers
+ヘッダの指定もできます  
+  
+* 静的指定
+* 単体指定  
+  
+```kotlin
+@Headers("Cache-Control: max-age=640000")
+@GET("widget/list")
+fun widgetList(): Response<List<Widget>>
+```
+  
+  
+.
+### 💎複数指定
+```kotlin
+@Headers({
+    "Accept: application/vnd.github.v3.full+json",
+    "User-Agent: Retrofit-Sample-App"
+})
+@GET("users/{username}")
+fun getUser(@Path("username") username: String): Response<User>
+```
+  
+  
+.  
+### 💎動的指定
+  
+```json
+@GET("user")
+fun getUser(@Header("Authorization") authorization: String): Response<User>
+```
+  
+
+# 🟩 Model
+受け取り（あるいは送信）するデータのModelクラスを作成します。  
+今回は例として、こちらのvalueがランダムになるフリーAPIをお借りします  
+  
+https://randomuser.me/api  
+  
+```kotlin
+{
+    "info": {
+        "page": 1, 
+        "results": 1, 
+        "seed": "7aed050e936ddbda", 
+        "version": "1.1"
+    }, 
+    "results": [
+        {
+            "cell": "0486-036-722", 
+            "dob": "1979-04-08 06:14:29", 
+            "email": "roger.holt@example.com", 
+            "gender": "male", 
+            "id": {
+                "name": "TFN", 
+                "value": "023064228"
+            }, 
+            "location": {
+                "city": "port macquarie", 
+                "postcode": 1650, 
+                "state": "western australia", 
+                "street": "3769 dogwood ave"
+            }, 
+            "login": {
+                "md5": "e7f8bb220a82a28ad9375081f022ff2f", 
+                "password": "aaaaaaa", 
+                "salt": "Q6J1Te1h", 
+                "sha1": "e2ec839f88e8fdaddbb2a83877d9afd8342bf26c", 
+                "sha256": "a602c4c64dc6fc1b94d6c98eedbf4383d79cd8894e21cc9f37f9fca3000cea05", 
+                "username": "greenduck262"
+            }, 
+            "name": {
+                "first": "roger", 
+                "last": "holt", 
+                "title": "mr"
+            }, 
+            "nat": "AU", 
+            "phone": "09-2659-5113", 
+            "picture": {
+                "large": "https://randomuser.me/api/portraits/men/78.jpg", 
+                "medium": "https://randomuser.me/api/portraits/med/men/78.jpg", 
+                "thumbnail": "https://randomuser.me/api/portraits/thumb/men/78.jpg"
+            }, 
+            "registered": "2004-12-21 07:19:21"
+        }
+    ]
+}
+```
+  
+で、２階層目まで変換したものがこちら  
+それぞれのkey名が変数名に該当します  
+  
+```kotlin
+data class RandomUserDemo(var info: Info,
+                          var results: List<Result>)
+
+data class Info(var seed: String,
+                var results: Int,
+                var page: Int,
+                var version: String)
+
+data class Result(var gender: String,
+                  var email: String,
+                  var registered: String,
+                  var dob: String,
+                  var phone: String,
+                  var cell: String)
+```
+  
+
+## 🟡 Gson利用の場合のモデル
+  
+Key名と変数名を違うものにしたい、という場合は  
+@SerializedNameをつけることで変更可能です  
+  
+```kotlin
+data class Result(var gender: String,
+                  var email: String,
+                  var registered: Int,
+                  var dob: Int,
+                  var phone: Int,
+                  var cell: Int,
+                  @SerializedName("id") var idMap: IdMap)
+
+data class IdMap(var name: String,
+                 var value: String)
+```
+  
+## 🟡 @Transient 
+逆に、key,value に変換したくない要素もあると思います。  
+そんなときはTransientを使いましょう。  
+  
+JavaとKotlinで書き方が少し違うのでどちらも載せます  
+  
+```java
+public class IdMap {
+    public long transient id = 0;
+}
+```
+  
+```kotlin
+data class IdMap(@Transient var id: Long,
+                 var name: String,
+                 var value: String)
+```
+  
+  
+
+# 🟩 HttpClient
+ログやヘッダー、基底URLの定義などを行い、  
+HttpClientを作成します  
+```kotlin
+    val httpBuilder: OkHttpClient.Builder get() {
+        // create http client
+        val httpClient = OkHttpClient.Builder()
+                .addInterceptor(Interceptor { chain ->
+                    val original = chain.request()
+
+                    //header
+                    val request = original.newBuilder()
+                            .header("Accept", "application/json")
+                            .method(original.method(), original.body())
+                            .build()
+
+                    return@Interceptor chain.proceed(request)
+                })
+                .readTimeout(30, TimeUnit.SECONDS)
+
+        // log interceptor
+        val loggingInterceptor = HttpLoggingInterceptor()
+        loggingInterceptor.level = HttpLoggingInterceptor.Level.BODY
+        httpClient.addInterceptor(loggingInterceptor)
+
+        return httpClient
+    }
+```
+  
+  
+.  
+# 🟩【Gson】Retrofit instance
+HttpClientを使い、Retrofitフレームワークを経由して  
+APIを定義したinterfaceをインスタンス化します  
+  
+```kotlin
+    // core for controller
+    val service: IApiService = create(IApiService::class.java)
+
+    lateinit var retrofit: Retrofit
+
+    fun <S> create(serviceClass: Class<S>): S {
+        val gson = GsonBuilder()
+                .serializeNulls()
+                .create()
+
+        // create retrofit
+        retrofit = Retrofit.Builder()
+                .addConverterFactory(GsonConverterFactory.create(gson))
+                .baseUrl("http://randomuser.me/") // Put your base URL
+                .client(httpBuilder.build())
+                .build()
+
+        return retrofit.create(serviceClass)
+    }
+```
+  
+このserviceがinterfaceであり、実際にAPIコールを行う際に利用するものです  
+  
+  
+.  
+
+***
+
+# 以降古いやり方：🟩Execute（※注意※ Callが戻り値の古いやり方？）
+
+***
+ｌｐ、
+実行は以下のように行います
+
+## 🟡 同期
+try {
+      val response = API.apiDemo().execute()
+      if (response.isSuccessful()) {
+          return response.body()
+      } else {
+          // failed
+      }
+} catch (e: IOException e) {
+      e.printStackTrace()
+}
+## 🟡 非同期
+参考ソースはJavaですが、こんな感じで非同期にします。
+ただお勧めとしてはRxJavaを利用すると、スッキリかけます。
+
+API.apiDemo().enqueue(new Callback<RandomUserDemo>() {
+         @Override
+         public void onResponse(Call<RandomUserDemo> call, retrofit2.Response<RandomUserDemo> response) {
+            RandomUserDemo demo = response.body();
+         }
+
+         @Override
+         public void onFailure(Call<RandomUserDemo> call, Throwable t) {
+         }
+});
   
   
 ## 🟡 
