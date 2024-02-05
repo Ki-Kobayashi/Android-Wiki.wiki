@@ -23,6 +23,7 @@
  * [[🛑 エラー解決]]
     * [[バージョン関連エラー解決]]
  * [[🟩 アーキテクチャー & JetPack]]
+    * [[LiveData]]
     * [[Flow]]
     * [[MVVM]]
        * [[ViewModel内でString.xml呼ぶ]]
