@@ -196,6 +196,9 @@ abstract class AnalyticsModule {
   
 .
 ## 🟡 @InstallIn アノテーション
+App内のどの範囲のクラスにDIするかを限定するやつ  
+  
+https://developer.android.com/training/dependency-injection/hilt-android?hl=ja#component-default  
  https://developer.android.com/training/dependency-injection/hilt-android?hl=ja#generated-components
 
   
