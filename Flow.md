@@ -88,13 +88,63 @@ operator fun invoke(sortBy: TopicSortField = NONE): Flow<List<FollowableTopic>> 
     
   
 .
-# 🟩  
+# 🟩 サーバーサイドAPIからFlowで取得するときに考慮すること
+* 🚨そもそも、サーバーサイドでの変更通知メカニズムがない場合、クライアント側でFlowを使って自動的な変更通知を行うのは難しい。  
+* 代わりに、上記で述べたような手動や定期的な更新の仕組みを検討すること。  
+* ただし、これらの方法もコストやパフォーマンスの観点から検討が必要  
+  
+  
+.  
+## 🟡一般的には【Flow】は以下のケースで使用
+* Room、FireBaseからデータ取得するとき  
+　　→ https://firebase.blog/posts/2022/10/using-coroutines-flows-with-firebase-on-android/  
+* suspendでAPI取得したデータを「kotlin-result」や独自Resultクラス（下記）でステータスの変化を監視したいとき  
+  
+```kotlin
+sealed class Future<out T> {
+    // APIコールが実行中である
+    object Proceeding : Future<Nothing>()
+
+    // APIコールが成功した
+    data class Success<out T>(val value: T) : Future<T>()
+
+    // APIコールが失敗した
+    data class Error(val error: Throwable) : Future<Nothing>()
+}
+
+```
+  
+  
+.  
+## 🟡用語理解
+### 💎ポーリング（Polling）:
+  
+* データに変更があるかどうかを確認するために、定期的にサーバーにリクエストを送る手法  
+* クライアントがサーバーに対してアクティブに問い合わせを行い、新しい情報があるかどうかを確認  
+* 🚨ポーリングはリソースの浪費や遅延が発生する可能性があるため、避けた方がいいことも  
+  
+  
+.  
+### 💎定期的なデータ取得:
+    
+* データに変更があるかどうかに関わらず、定期的にサーバーに対してデータを取得する手法  
+* クライアントが定期的にデータを取得しに行く形で、変更があるかどうかは取得したデータを確認して判断  
+* 🚨サーバーに対する負荷が高まる可能性がある
+  
+  
+.  
+### 💎手動リフレッシュ:
+* ユーザーに手動でデータをリフレッシュするオプションを提供する方法  
+* ユーザーが必要に応じてデータを更新できる  
+  
 ```kotlin
 ```  
 
   
   
-## 🟡
+## 🟡サーバーサイドで変更通知メカニズムを作成するには「WebSocket」
+Roomは、そうした機能をあらかじめ実装されているため、Flowの使用ができる
+https://copyprogramming.com/howto/kotlin-flow-and-websockets-with-clean-architecture-on-android
 
  
 ```kotlin
