@@ -10,24 +10,25 @@
 ```kotlin
 ```
   
-  
-## 🟡 
- 
-```kotlin
-```
-  
     
   
 .
-# 🟩  
+# 🟩 LiveDataの使い方
+* LiveDataは、ViewModelで定義する 
+## 🟡 定義方法：その１
 ```kotlin
+// 【LiveData使用の場合】監視したい値の定義（変更はこのクラスでのみ行うようにする）
+    private val _newsHeadLines = MutableLiveData<ApiResource<NewsResponse>>()
+    val newsHeadLines: LiveData<ApiResource<NewsResponse>> get() = _newsHeadLines
+
 ```
   
   
   
-## 🟡 
+## 🟡 定義方法：その２
  
 ```kotlin
+
 ```
   
     
