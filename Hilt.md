@@ -8,7 +8,16 @@ https://developer.android.com/training/dependency-injection/hilt-android?hl=ja
 
 ## 🟡app / build.gradle
 ```kotlin
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")// https://github.com/google/secrets-gradle-plugin/tree/main
+    id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")
+    id("com.google.devtools.ksp")
+    id("com.google.dagger.hilt.android") 👈追加
+}
 
+dependencies {
+    ・・・
     // TODO: 🚨Composeで使用するときは、**「2.48以上」**にしないとエラーがになる
     val hilt_version = "2.48"
     implementation("com.google.dagger:hilt-android:$hilt_version")
