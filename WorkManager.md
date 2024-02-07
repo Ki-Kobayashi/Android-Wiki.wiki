@@ -1,12 +1,15 @@
 # 🟩 WorkManagerとは 
+https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja
  WorkManagerとは、  
   
 * 「時間がかかる処理」や「永続的な処理」などを、**非同期でバックグラウンドで実行**できる   
 * アプリを**閉じている時**にも実行できる  
-* タスクをスケジュールし、以下の3つの操作が可能になる   
-  * 即時（1回限り）  
+* タスクをスケジュールし、以下の3つの操作が可能になる  
+https://developer.android.com/topic/libraries/architecture/workmanager?hl=ja#types 
+  * 即時（1回限り）
   * 長時間実行（1回限り or 定期的）  
   * 設定したスケジュール、条件を満たしたとき実行させられる（1回限り or 定期的）  
+  
 * スケジュールされた処理は、内部のSQLite データベースに保存される
 * [Doze モード](https://developer.android.com/training/monitoring-device-state/doze-standby?hl=ja)などの省電力機能やベスト プラクティスに従うため、電力消費を気にする必要なし
   
@@ -34,19 +37,24 @@ WorkManagerではなく、「BroadcastReceiver」＋「AlarmManager」の組み�
   
 .
 # 🟩 WorkManagerの作成手順
-1. 
-1. 
-1. 
+0. WorkerManagerを導入する 
+1. Worker クラスの作成 
+2. Work リクエストの作成
+3. 
+4. 
    
 ```kotlin
 ```
 
   
   
-## 🟡
-
- 
+## 🟡０：WorkManagerの導入
+https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja
 ```kotlin
+dependencies {
+    val work_version = "2.8.0"
+    // Kotlin + coroutines
+    implementation("androidx.work:work-runtime-ktx:$work_version")
 ```
   
     
