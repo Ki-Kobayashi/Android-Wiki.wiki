@@ -62,6 +62,64 @@ dependencies {
     
   
 .
+## 🟡1：WorkManagerのサブクラスの作成
+https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja#define_the_work
+
+💎任意のクラス名で作成
+```kotlin
+import android.content.Context
+import android.util.Log
+import androidx.work.Worker
+import androidx.work.WorkerParameters
+
+class UploadWorker(context: Context, params: WorkerParameters): Worker(context, params) {
+    override fun doWork(): Result {
+        return try {
+　　　　　　// 💡ここで定期/条件マッチ時などに実行させたい処理をかく
+            for (i in 0..60) {
+                Log.d("AAAA", "uploading... $i")
+            }
+            Result.success()
+        } catch (e: Exception) {
+            Result.failure() 👈忘れずに
+        }
+    }
+}
+
+```
+  
+    
+  
+.
+## 🟡２： Work リクエストの作成
+https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja#create_a_workrequest
+
+### 💎設定したいクラスで作成（書き方2種）
+  
+📚 １つ目の書き方  
+```kotlin
+    private fun setOneTimeWorkRequest() {
+        // リクエストの作成
+        val uploadWorkRequest: WorkRequest = OneTimeWorkRequestBuilder<UploadWorker>().build() 👈 build()忘れずに！
+        // WorkRequest を WorkManager に送信する
+        WorkManager.getInstance(applicationContext).enqueue(uploadWorkRequest)
+    }
+```
+  
+.  
+📚 ２つ目の書き方  
+```kotlin
+    private fun setOneTimeWorkRequest() {    
+        // リクエストの作成    
+        val uploadWorkRequest = OneTimeWorkRequest.Builder(UploadWorker::class.java).build()👈 build()忘れずに！
+        // WorkRequest を WorkManager に送信する
+        WorkManager.getInstance(applicationContext).enqueue(uploadWorkRequest)
+    }
+```
+  
+    
+  
+.
 # 🟩    
 ```kotlin
 ```
