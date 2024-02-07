@@ -12,8 +12,10 @@ https://developer.android.com/topic/libraries/architecture/workmanager?hl=ja#typ
   
 * スケジュールされた処理は、内部のSQLite データベースに保存される
 * [Doze モード](https://developer.android.com/training/monitoring-device-state/doze-standby?hl=ja)などの省電力機能やベスト プラクティスに従うため、電力消費を気にする必要なし
+
   
   
+.  
 ## 🟡 条件とは
 以下のような条件を満たしたときだけ実行するときにも、WorkManagerは使える  
 
@@ -94,6 +96,19 @@ class UploadWorker(context: Context, params: WorkerParameters): Worker(context, 
 ## 🟡２： Work リクエストの作成
 https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja#create_a_workrequest
 
+
+  
+  
+.  
+## 🟡 1回限り or 定期的
+リクエスト作成時は、以下を使い分ける
+* 1回限り: [OneTimeWorkRequest](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest?hl=ja)
+* 定期的：[PeriodicWorkRequest](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest?hl=ja)
+
+
+  
+  
+.  
 ### 💎設定したいクラスで作成（書き方2種）
   
 📚 １つ目の書き方  
@@ -116,6 +131,41 @@ https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl
         WorkManager.getInstance(applicationContext).enqueue(uploadWorkRequest)
     }
 ```
+  
+    
+  
+.
+### 💎WorkRequestで設定できるもの
+https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work?hl=ja
+* １回限りの処理と繰り返し処理のスケジュールを設定する
+* 処理の制約を設定する（Wi-Fi や充電の必要など）
+* 処理の実行の遅延が最小限になるよう保証する
+* 再試行とバックオフの戦略を設定する
+* 入力データを処理に渡す
+* タグを使用して関連する処理をグループ化する
+    
+  
+.
+## 🟡2-2:WorkManagerの状態を監視して取得
+
+ 
+💡コード内の「this」は、ライフサイクルオーナー（Activityの場合はthisを使う）
+```kotlin
+// WorkManagerの状態を監視する
+workManager.getWorkInfoByIdLiveData(uploadWorkRequest.id)
+   .observe(this, Observer {
+       binding.textWork.text = it.state.name
+    })
+```
+  
+    
+  
+.
+### 💎WorkInfoで得られる状態
+* Blocked： まだ作業できない状態
+* Enqueued：実行可能状態
+* Running：実行中
+* Succeed：作業成功
   
     
   
