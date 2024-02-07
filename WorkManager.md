@@ -39,18 +39,16 @@ WorkManagerではなく、「BroadcastReceiver」＋「AlarmManager」の組み�
   
 .
 # 🟩 WorkManagerの作成手順
-0. WorkerManagerを導入する 
-1. Worker クラスの作成 
-2. Work リクエストの作成
-3. 
-4. 
+1. WorkerManagerを導入する 
+2. Worker　のサブクラス作成 
+3. Work リクエストの作成 + 実行
    
 ```kotlin
 ```
 
   
   
-## 🟡０：WorkManagerの導入
+## 🟡１：WorkManagerの導入
 https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja  
 
 💎app / build.gradle
@@ -64,7 +62,7 @@ dependencies {
     
   
 .
-## 🟡1：WorkManagerのサブクラスの作成
+## 🟡２：WorkManagerのサブクラスの作成
 https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja#define_the_work
 
 💎任意のクラス名で作成
@@ -93,7 +91,7 @@ class UploadWorker(context: Context, params: WorkerParameters): Worker(context, 
     
   
 .
-## 🟡２： Work リクエストの作成
+## 🟡３： Work リクエストの作成　+　実行
 https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja#create_a_workrequest
   
 .  
@@ -133,6 +131,15 @@ https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl
   
 .
 ### 💎WorkManagerの実行制約（条件）を付ける方法
+🛑ネット状況を確認するには、マニフェストファイルに下記二つの権限を追加しておく
+```xml
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+```
+  
+  
+.  
+📚 WorkManagerの実行制約（条件）付きリクエストの作成
 ```kotlin
 private fun setOneTimeWorkRequest() {
         val workManager = WorkManager.getInstance(applicationContext)
@@ -194,16 +201,72 @@ workManager.getWorkInfoByIdLiveData(uploadWorkRequest.id)
     
   
 .
-# 🟩    
-```kotlin
-```
-
+# 🟩 Workerのサブクラスに値を渡す方法
+Workerのサブクラスに値を渡すには、WorkerManagerのインスタンスを作成する箇所と、受け手であるサブクラスで設定が必要
+    
   
-  
-## 🟡
-
+.
+## 🟡送り手の設定
+「💎」箇所を参照
  
 ```kotlin
+private fun setOneTimeWorkRequest() {
+        val workManager = WorkManager.getInstance(applicationContext)
+        // 💎：WorkerManagerに渡したい値を生成（※Data: workパッケージのもの）
+        val data: Data = Data.Builder()
+            .putInt(KEY_COUNT, 250)
+            .build()
+        // 🌟：実行条件（制約）の設定
+        val constraints = Constraints.Builder()
+            .setRequiresCharging(true) // 充電中である
+            .setRequiredNetworkType(NetworkType.CONNECTED) // ネット接続中である
+            .build()
+
+        val uploadWorkRequest: WorkRequest = OneTimeWorkRequestBuilder<UploadWorker>()
+            .setInputData(data) // 💎：WorkerManager渡したいデータのセット（WorkerManagerサブクラスで受け取る処理も追加すること）
+            .setConstraints(constraints) // 🌟：リクエストにセット
+            .build()
+        // タスクの実行
+        workManager.enqueue(uploadWorkRequest)
+        // WorkManagerの状態を監視する
+        workManager.getWorkInfoByIdLiveData(uploadWorkRequest.id)
+            .observe(this, Observer {
+                binding.textWork.text = it.state.name
+            })
+    }
+
+    companion object {
+        const val KEY_COUNT = "key_count"
+    }
+```
+  
+    
+  
+.
+## 🟡受け手の設定
+
+```kotlin
+import android.content.Context
+import android.util.Log
+import androidx.work.Worker
+import androidx.work.WorkerParameters
+
+class UploadWorker(context: Context, params: WorkerParameters): Worker(context, params) {
+    override fun doWork(): Result {
+        return try {
+            // 💎：WorkManagerのインスタンス生成箇所から、データを受け取る
+            val count = inputData.getInt(MainActivity.KEY_COUNT, 0)
+
+            for (i in 0..count) {
+                Log.d("AAAA", "uploading... $i")
+            }
+            Result.success()
+        } catch (e: Exception) {
+            Result.failure()
+        }
+    }
+}
+
 ```
   
     
