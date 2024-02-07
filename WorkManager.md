@@ -202,11 +202,17 @@ workManager.getWorkInfoByIdLiveData(uploadWorkRequest.id)
   
 .
 # 🟩 Workerのサブクラスに値を渡す方法
-Workerのサブクラスに値を渡すには、WorkerManagerのインスタンスを作成する箇所と、受け手であるサブクラスで設定が必要
+Workerのサブクラスに値を渡すには、WorkerManagerのインスタンスを作成する箇所と、受け手であるサブクラスで設定が必要  
+  
+以下の2種によって、設定方法が異なる  
+  
+* 🟡 呼び出し側 から WorkManager（入力データを渡す）
+* 🟣 WorkManager から 呼び出し側 （出力データを返す）
+
     
   
 .
-## 🟡送り手の設定
+## 🟡【呼び出し側 から WorkManager】送り手の設定
 「💎」箇所を参照
  
 ```kotlin
@@ -243,7 +249,7 @@ private fun setOneTimeWorkRequest() {
     
   
 .
-## 🟡受け手の設定
+## 🟡【呼び出し側 から WorkManager】受け手の設定
 
 ```kotlin
 import android.content.Context
@@ -266,6 +272,72 @@ class UploadWorker(context: Context, params: WorkerParameters): Worker(context, 
         }
     }
 }
+
+```
+  
+    
+  
+.  
+## 🟣【WorkManager から 呼び出し側】送り手の設定
+「🟣」箇所を参照
+ 
+```kotlin
+import android.content.Context
+import android.util.Log
+import androidx.work.Data
+import androidx.work.Worker
+import androidx.work.WorkerParameters
+import java.text.SimpleDateFormat
+import java.util.Date
+
+class UploadWorker(context: Context, params: WorkerParameters): Worker(context, params) {
+    override fun doWork(): Result {
+        return try {
+            // 💎：WorkManagerのインスタンス生成箇所から、データを受け取る
+            val count = inputData.getInt(MainActivity.KEY_COUNT, 0)
+
+            for (i in 0..count) {
+                Log.d("AAAA", "uploading... $i")
+            }
+
+            // 🟣処理完了時刻を呼び出し側に返す
+            val sdf = SimpleDateFormat("yyyy/M/dd hh:mm:ss")
+            val currentDateTime = sdf.format(Date())
+            // 🟣返却データの生成
+            val outPutData = Data.Builder()
+                .putString(KEY_WORKER, currentDateTime)
+                .build()
+            Result.success(outPutData) // 🟣succeess にセットして返す（呼び出し元にも、受け取る処理を追加すること）
+        } catch (e: Exception) {
+            Result.failure()
+        }
+    }
+
+    companion object{
+        const val KEY_WORKER = "key_worker"
+    }
+}
+
+
+```
+  
+    
+  
+.
+## 🟣【WorkManager から 呼び出し側】受け手の設定
+「🟣」箇所を参照
+```kotlin
+　　　　// WorkManagerの状態を監視する
+        workManager.getWorkInfoByIdLiveData(uploadWorkRequest.id)
+            .observe(this, Observer {
+                binding.textWork.text = it.state.name
+                //🟣WorkManager側からの返却値はここで受け取る + Toast表示
+                //🟣処理が完了していないと、データもないため、必ずチェックする
+                if (it.state.isFinished) {
+                    val message = it.outputData.getString(UploadWorker.KEY_WORKER)
+                    Toast.makeText(applicationContext, message, Toast.LENGTH_SHORT)
+                }
+            })
 
 ```
   
