@@ -202,8 +202,10 @@ workManager.getWorkInfoByIdLiveData(uploadWorkRequest.id)
   
 .
 # 🟩 Workerのサブクラスに値を渡す方法
-Workerのサブクラスに値を渡すには、WorkerManagerのインスタンスを作成する箇所と、受け手であるサブクラスで設定が必要  
+https://developer.android.com/topic/libraries/architecture/workmanager/how-to/define-work?hl=ja  
   
+Workerのサブクラスに値を渡すには、WorkerManagerのインスタンスを作成する箇所と、受け手であるサブクラスで設定が必要    
+   
 以下の2種によって、設定方法が異なる  
   
 * 🟡 呼び出し側 から WorkManager（入力データを渡す）
