@@ -26,6 +26,7 @@
  * [[🟩JetPack]]
     * [[LiveData]]
     * [[Flow]]
+    * [[WorkManager]]
  * [[🟩MVVM]]
     * [[ViewModel]]
     * [[ViewModel内でString.xml呼ぶ]]
