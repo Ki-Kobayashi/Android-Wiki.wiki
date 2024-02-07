@@ -95,12 +95,9 @@ class UploadWorker(context: Context, params: WorkerParameters): Worker(context, 
 .
 ## 🟡２： Work リクエストの作成
 https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja#create_a_workrequest
-
-
-  
   
 .  
-## 🟡 1回限り or 定期的
+### 💎 1回限り or 定期的
 リクエスト作成時は、以下を使い分ける
 * 1回限り: [OneTimeWorkRequest](https://developer.android.com/reference/androidx/work/OneTimeWorkRequest?hl=ja)
 * 定期的：[PeriodicWorkRequest](https://developer.android.com/reference/androidx/work/PeriodicWorkRequest?hl=ja)
@@ -130,6 +127,33 @@ https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl
         // WorkRequest を WorkManager に送信する
         WorkManager.getInstance(applicationContext).enqueue(uploadWorkRequest)
     }
+```
+  
+    
+  
+.
+### 💎WorkManagerの実行制約（条件）を付ける方法
+```kotlin
+private fun setOneTimeWorkRequest() {
+        val workManager = WorkManager.getInstance(applicationContext)
+        // 💡手順１：実行条件（制約）の設定
+        val constraints = Constraints.Builder()
+            .setRequiresCharging(true) // 💡充電中である
+            .setRequiredNetworkType(NetworkType.CONNECTED) // 💡ネット接続中である
+            .build()
+
+        val uploadWorkRequest: WorkRequest = OneTimeWorkRequestBuilder<UploadWorker>()
+            .setConstraints(constraints) // 💡手順2：リクエストにセット
+            .build()
+        // 💡タスクの実行
+        workManager.enqueue(uploadWorkRequest)
+
+        // WorkManagerの状態を監視する
+        workManager.getWorkInfoByIdLiveData(uploadWorkRequest.id)
+            .observe(this, Observer {
+                binding.textWork.text = it.state.name
+            })
+}
 ```
   
     
