@@ -7,6 +7,8 @@
   * 即時（1回限り）  
   * 長時間実行（1回限り or 定期的）  
   * 設定したスケジュール、条件を満たしたとき実行させられる（1回限り or 定期的）  
+* スケジュールされた処理は、内部のSQLite データベースに保存される
+* [Doze モード](https://developer.android.com/training/monitoring-device-state/doze-standby?hl=ja)などの省電力機能やベスト プラクティスに従うため、電力消費を気にする必要なし
   
   
 ## 🟡 条件とは
@@ -17,19 +19,32 @@
   
 参考：https://developer.android.com/codelabs/basic-android-kotlin-compose-workmanager?hl=ja&continue=https%3A%2F%2Fdeveloper.android.com%2Fcourses%2Fpathways%2Fandroid-basics-compose-unit-7-pathway-1%3Fhl%3Dja%23codelab-https%3A%2F%2Fdeveloper.android.com%2Fcodelabs%2Fbasic-android-kotlin-compose-workmanager#3
   
-```kotlin
-```
+
+## 🟡 具体例
+在庫確認に使用するアプリの場合、在庫数の最新の値を定期的に取得する必要がある
+
   
     
   
 .
-# 🟩  
+# 🟩 APIレベルが23未満の場合
+WorkManagerではなく、「BroadcastReceiver」＋「AlarmManager」の組み合わせを利用する必要がある
+  
+    
+  
+.
+# 🟩 WorkManagerの作成手順
+1. 
+1. 
+1. 
+   
 ```kotlin
 ```
+
   
   
-  
-## 🟡 
+## 🟡
+
  
 ```kotlin
 ```
