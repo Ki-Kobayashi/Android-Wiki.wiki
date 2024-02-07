@@ -49,7 +49,9 @@ WorkManagerではなく、「BroadcastReceiver」＋「AlarmManager」の組み�
   
   
 ## 🟡０：WorkManagerの導入
-https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja
+https://developer.android.com/topic/libraries/architecture/workmanager/basics?hl=ja  
+
+💎app / build.gradle
 ```kotlin
 dependencies {
     val work_version = "2.8.0"
